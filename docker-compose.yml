@@ -1,0 +1,29 @@
+version: '3.8'
+
+
+services:
+  backend:
+    build: ./backend
+    container_name: em_backend
+    restart: unless-stopped
+    networks:
+      - em_network
+
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: em_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - em_network
+
+
+networks:
+  em_network:
+    driver: bridge
